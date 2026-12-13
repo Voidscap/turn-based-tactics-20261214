@@ -1,0 +1,134 @@
+/* Bannerfall: Ashen Grid — layout and panels. The board itself is canvas;
+   everything around it is DOM so text stays crisp at screenshot size. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #14100d radial-gradient(1200px 700px at 30% -10%, #2b2118, #14100d);
+  color: #f3e9d7;
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  min-height: 100vh;
+}
+
+#app { width: 1280px; margin: 0 auto; padding: 10px 14px; }
+
+/* ---------- top bar ---------- */
+#topbar {
+  display: flex; align-items: center; gap: 18px;
+  padding: 6px 14px; margin-bottom: 8px;
+  background: linear-gradient(180deg, #2e241a, #211a13);
+  border: 1px solid #57432c; border-radius: 12px;
+}
+#game-title { font-size: 30px; letter-spacing: 2px; color: #ffd98a; line-height: 1; }
+#game-title span { color: #f3e9d7; font-weight: 300; letter-spacing: 4px; }
+#objective-line { font-size: 15px; color: #d8c6a4; margin-top: 4px; max-width: 430px; }
+#status-pills { display: flex; flex-wrap: wrap; gap: 8px; flex: 1; justify-content: center; }
+.pill {
+  background: #171208; border: 1px solid #6b5433; border-radius: 999px;
+  padding: 6px 14px; font-size: 15px; font-weight: 700; white-space: nowrap;
+}
+.hero-pill { color: #9cc4ff; border-color: #3d639e; }
+.enemy-pill { color: #ffb1a1; border-color: #9e4a3d; }
+#top-buttons { display: flex; flex-direction: column; gap: 6px; }
+
+button {
+  background: linear-gradient(180deg, #4a3823, #382a19);
+  color: #ffe9bd; border: 1px solid #8a6c3f; border-radius: 8px;
+  padding: 6px 14px; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+button:hover:not(:disabled) { background: linear-gradient(180deg, #5d472c, #46351f); }
+button:disabled { opacity: 0.38; cursor: default; }
+
+/* ---------- stage ---------- */
+#stage { display: flex; gap: 12px; align-items: flex-start; }
+#board-wrap {
+  position: relative; flex: none;
+  border: 2px solid #6b5433; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 10px 34px rgba(0, 0, 0, 0.55);
+}
+#board { display: block; background: #241b12; cursor: pointer; }
+
+ #phase-banner {
+  position: absolute; top: 36%; left: 0; right: 0; text-align: center;
+  font-size: 36px; font-weight: 900; letter-spacing: 4px; color: #ffe9bd;
+  text-shadow: 0 3px 0 #000, 0 0 26px rgba(255, 170, 60, 0.65);
+  pointer-events: none;
+}
+#phase-banner.enemy { color: #ffb1a1; text-shadow: 0 3px 0 #000, 0 0 26px rgba(255, 80, 50, 0.7); }
+.hidden { display: none !important; }
+
+#end-overlay, #help-overlay {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 14px; text-align: center;
+  background: rgba(16, 11, 7, 0.78); padding: 30px 60px;
+}
+#end-title { font-size: 64px; letter-spacing: 8px; color: #ffd98a; text-shadow: 0 4px 0 #000; }
+#end-overlay.defeat #end-title { color: #ff9a86; }
+#end-text { font-size: 21px; color: #f3e9d7; }
+#end-stats { font-size: 17px; color: #d8c6a4; line-height: 1.65; }
+#end-buttons { display: flex; gap: 12px; }
+#end-buttons button { font-size: 18px; padding: 10px 22px; }
+#help-overlay { align-items: flex-start; text-align: left; }
+#help-overlay h2 { font-size: 30px; color: #ffd98a; }
+#help-overlay ul { font-size: 17px; line-height: 1.55; padding-left: 22px; }
+#help-overlay b { color: #ffd98a; }
+
+/* ---------- sidebar ---------- */
+#sidebar { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.panel {
+  background: linear-gradient(180deg, #2a2016, #1e1710);
+  border: 1px solid #57432c; border-radius: 12px; padding: 8px 13px;
+}
+.panel h3 { font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: #ffd98a; margin-bottom: 8px; }
+.panel-note { font-size: 12px; color: #b9a37e; text-transform: none; letter-spacing: 0; }
+
+#turn-order { list-style: none; display: flex; flex-wrap: wrap; gap: 5px; }
+#turn-order li {
+  display: flex; align-items: center; gap: 6px;
+  background: #171208; border: 1px solid #4c3a22; border-radius: 999px;
+  padding: 3px 10px 3px 4px; font-size: 13.5px; font-weight: 700;
+}
+#turn-order li .dot {
+  width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 12px; color: #fff; border: 2px solid rgba(255, 255, 255, 0.55);
+}
+#turn-order li.hero { color: #bcd8ff; }
+#turn-order li.enemy { color: #ffc4b3; }
+#turn-order li.current { outline: 2px solid #ffd98a; background: #3d2c15; }
+#turn-order li.done { opacity: 0.38; }
+#turn-order li .hp-mini { font-weight: 400; color: #cbb894; font-size: 12px; }
+
+#unit-card { font-size: 15.5px; line-height: 1.45; }
+#unit-card .unit-name { font-size: 21px; font-weight: 900; }
+#unit-card .unit-class { color: #d8c6a4; font-weight: 700; }
+.hp-bar { height: 14px; background: #120d08; border: 1px solid #6b5433; border-radius: 7px; overflow: hidden; margin: 6px 0; }
+.hp-fill { height: 100%; background: linear-gradient(90deg, #57c785, #a8e063); }
+.hp-fill.low { background: linear-gradient(90deg, #e05252, #f08a3c); }
+#unit-card .stats { display: flex; flex-wrap: wrap; gap: 4px 14px; color: #e8dcc2; }
+#unit-card .skill { color: #ffd98a; }
+#action-row { display: flex; gap: 8px; margin-top: 9px; }
+#action-row button { flex: 1; font-size: 15px; padding: 8px 10px; }
+
+#forecast-body { font-size: 15.5px; line-height: 1.5; min-height: 52px; }
+#forecast-body .fc-big { font-size: 20px; font-weight: 900; color: #ffe9bd; }
+#forecast-body .fc-kill { color: #ff9a86; font-weight: 900; }
+#forecast-body .fc-note { color: #cbb894; font-size: 13.5px; }
+
+#legend { display: flex; flex-wrap: wrap; gap: 5px 14px; font-size: 14px; }
+#legend .sw { display: inline-block; width: 15px; height: 15px; border-radius: 4px; margin-right: 5px; vertical-align: -2px; border: 1px solid rgba(255,255,255,0.35); }
+.sw.forest { background: #2e5d3a; } .sw.hill { background: #8a6c3f; }
+.sw.rock { background: #5c554d; } .sw.water { background: #2c5f7c; }
+.sw.banner { background: #f0b13c; } .sw.move { background: rgba(79,143,247,0.75); }
+.sw.attack { background: rgba(224,82,82,0.8); }
+#map-picker { margin-top: 9px; display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 700; }
+#map-picker button.active { outline: 2px solid #ffd98a; }
+
+/* ---------- log bar ---------- */
+#logbar {
+  margin-top: 8px; padding: 7px 14px;
+  background: #1e1710; border: 1px solid #57432c; border-radius: 12px;
+  display: flex; gap: 20px; align-items: center;
+}
+#log-lines { flex: 1; font-size: 15px; line-height: 1.4; color: #e8dcc2; }
+#log-lines .old { color: #9a8663; font-size: 13.5px; }
+#controls-hint { font-size: 13px; color: #9a8663; white-space: nowrap; }
